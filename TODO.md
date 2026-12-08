@@ -1,5 +1,16 @@
 # To-do
 
+## Installation instructions
+
+- [x] Require the confirmed `--agent ID` on every OpenClaw install/list/check command in `README.md` and `installation/FOR_OPENCLAW.md`, including the default agent. Document matching the install destination with the selected Gateway's agent/workspace and distinguishing local fallback inventory. Documentation and upstream source checked; actual target verification remains in the runtime item below.
+- [x] Define existing-install handling for both agents in the manual instructions and agent guides. Separate fresh installation, normal updates, folder-copy migration, and approved replacement. Document full backups, local-edit review, agent-specific update behavior, approval gates, rollback and partial failures. Do not use a scan-bypassing `--force` as a generic fix. CLI/source and document checks completed; disposable install tests remain in the runtime item below.
+- [x] Update `installation/FOR_HERMES.md` to inspect every selected skill's complete bundle before approval, including `skills/assessment-evidence-audit/references/filesystem-and-share-evidence.md`. Require a reviewed commit SHA, complete manifests, renewed review on source changes, and installed-file comparison before profile edits. Procedure checked against the current bundle inventory; installation remains untested.
+- [ ] Verify the revised manual and agent-assisted routes for Hermes and OpenClaw, including fresh installs, existing installations, named targets, supporting-file completeness, and failure recovery. Use explicitly approved disposable targets; keep source/CLI checks distinct from actual installation and document-workflow tests. Do not report unavailable runtime checks as passed.
+
+## Repository hygiene
+
+- [ ] Preserve the local `SUGGESTIONS.md`, then remove it from Git tracking under explicit authorization. It is already tracked and published despite `/SUGGESTIONS.md` in `.gitignore`. Review the published contents and decide whether further action is needed; removing the latest copy does not remove historical versions. Obtain separate approval before any history rewrite. Verify the local copy remains intact and untracked, and read back remote state after any authorized publication.
+
 ## OpenClaw adaptations — after Hermes readiness
 
 - Project standard: finish the corresponding Hermes skill work first, then adapt it for OpenClaw as a separate follow-up phase. Do not treat OpenClaw parity as a prerequisite for completing Hermes work.

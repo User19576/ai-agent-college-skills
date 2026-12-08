@@ -28,7 +28,7 @@ Use Hermes' GitHub installer rather than copying folders. It records each skill'
 #### Fresh installation
 
 1. Read the four skills linked above. [`standing-ai-use-rules.md`](skills/academic-assignment-support/references/standing-ai-use-rules.md) quotes a brief from my course and includes a clarification reported by one learner. Even if you're in the same course, check your own current brief and instructor directions.
-2. Choose the target Hermes profile and check for same-named installed skills. Back up their complete directories outside the profile's skill folders and compare any local edits before replacing them. If you previously copied these skills into place, follow [Migrating old folder copies](#migrating-old-folder-copies) first.
+2. Choose the target Hermes profile and check for same-named installed skills. If a skill already exists, do not treat this as a fresh install; follow [Existing Hermes installations](#existing-hermes-installations) below. If you previously copied these skills into place, follow [Migrating old folder copies](#migrating-old-folder-copies) first.
 3. Run these commands in a terminal for the default profile. For a named profile, replace each `hermes skills install` with `hermes -p NAME skills install`, using its real profile name. Review each security scan and confirm only if you accept the source and any warnings. Do not use `--force` to bypass a blocked scan. Check that each command reports `Installed:`; a cancelled prompt is not a successful installation.
 
    ```sh
@@ -41,6 +41,17 @@ Use Hermes' GitHub installer rather than copying folders. It records each skill'
 4. Run `hermes skills list --source hub --enabled-only` (or `hermes -p NAME skills list --source hub --enabled-only`). Confirm all four names and inspect their installed directories for `SKILL.md` and any source `references/` or `templates/` folders. Start a new chat in that profile and check `/skills` to confirm discovery there.
 
 This installs only the four skills. It does not change `SOUL.md`, `memories/USER.md`, or `memories/MEMORY.md`. If you want to consider separate profile changes, see the optional [coursework profile suggestions](installation/PROFILE_SUGGESTIONS.md). They are not intended to copy my personal details into your profile. See the [Hermes skills guide](https://hermes-agent.nousresearch.com/docs/guides/work-with-skills) for more on loading skills.
+
+#### Existing Hermes installations
+
+First identify each skill's source and compare its complete directory with the reviewed source, including local edits and supporting files. Back up the entire directory outside every configured skill folder before changing it. Keep the backup until the replacement passes verification.
+
+- **Hub-tracked, unchanged:** use `hermes skills check NAME` and `hermes skills update NAME` for that skill only. Review the check result; do not reinstall it. A repeated install may report already installed without updating it.
+- **Hub-tracked, locally changed:** normal updates skip local edits. Review the diff and retain wanted changes. To restore upstream over local edits, first back up the complete directory, then obtain explicit approval for that overwrite and use `hermes skills update NAME --force` for that skill only. `--force` is not a routine update or a way to bypass a blocked install scan.
+- **Copied folder without hub provenance:** compare and back up the whole folder, then move it outside all active skill discovery paths. Install from GitHub using the fresh-install commands above, with the regular security scan. Keep local edits in backup; reapply only reviewed edits after installation, knowing Hermes will then treat the skill as locally modified.
+- **Approved replacement:** preview exact source, destination, local edits, backup, and recovery plan before changing anything. Do not remove or overwrite a conflicting skill until that plan is approved. After replacement, verify every installed file and any hub provenance. If an install or update fails partway, preserve the partial directory separately, restore the complete backup, then verify the restored skill is discoverable. Do not delete backups as cleanup.
+
+Do not run an all-skills update to change only this collection. Use the skill name and selected profile on every check/update command.
 
 #### Migrating old folder copies
 
@@ -96,19 +107,25 @@ Use the separate [`openclaw-skills/`](openclaw-skills/) copies, **not** the Herm
 ### Manual installation
 
 1. Get the repository from GitHub with **Code → Download ZIP** and extract it, or run `git clone https://github.com/User19576/hermes-agent-college-skills.git`. Open a terminal in the extracted repository root.
-2. Read the four `SKILL.md` files under [`openclaw-skills/`](openclaw-skills/) and the academic skill's [rules reference](openclaw-skills/academic-assignment-support/references/standing-ai-use-rules.md). The reference describes one learner's brief and reported clarification, not your own course rules. Choose the target OpenClaw agent and check whether it has same-named skills; back those up before replacing anything.
-3. From the repository root, run the commands below for the default agent. For another agent, add `--agent ID` to **each** command with its real agent ID. Do not use `--global` unless you deliberately want all agents using that OpenClaw state to see the skills.
+2. Read the four `SKILL.md` files under [`openclaw-skills/`](openclaw-skills/) and the academic skill's [rules reference](openclaw-skills/academic-assignment-support/references/standing-ai-use-rules.md). The reference describes one learner's brief and reported clarification, not your own course rules. Confirm the target OpenClaw agent ID and its configured workspace. Classify each existing skill and use [Existing OpenClaw installations](#existing-openclaw-installations) instead of fresh-install steps for conflicts. Confirm that the CLI's install destination and the selected Gateway's inventory refer to that same agent and workspace. A local install does not deploy files to a remote Gateway; stop if those targets differ.
+3. From the repository root, run the commands below, replacing `ID` with the confirmed agent ID in **every** command, including for the default agent. Without `--agent ID`, OpenClaw can infer another agent from the current directory before falling back to the default. Do not use `--global` unless you deliberately want all agents using that OpenClaw state to see the skills.
 
    ```sh
-   openclaw skills install ./openclaw-skills/academic-assignment-support
-   openclaw skills install ./openclaw-skills/completed-assignment-cleanup
-   openclaw skills install ./openclaw-skills/assessment-evidence-audit
-   openclaw skills install ./openclaw-skills/assignment-export-verification
+   openclaw skills install ./openclaw-skills/academic-assignment-support --agent ID
+   openclaw skills install ./openclaw-skills/completed-assignment-cleanup --agent ID
+   openclaw skills install ./openclaw-skills/assessment-evidence-audit --agent ID
+   openclaw skills install ./openclaw-skills/assignment-export-verification --agent ID
    ```
 
-4. Run `openclaw skills list` and `openclaw skills check` for the default agent, or add `--agent ID` to both for the selected other agent. Confirm all four skills are visible and the academic skill's `references/` and `templates/` were copied. Start a new session if its skill list has not refreshed.
+4. Run `openclaw skills list --agent ID --json` and `openclaw skills check --agent ID --json` with the same confirmed ID. Compare the list's `workspaceDir` with the install workspace. For each of the four names, run `openclaw skills info NAME --agent ID --json` and compare its `filePath` with the installed `SKILL.md` path; matching names alone do not prove the Gateway sees those copies. If the Gateway is unavailable or the inventory source cannot be established, report that verification as blocked; a local fallback is not a verified Gateway inventory. Confirm all four skills are visible and the academic skill's `references/` and `templates/` were copied. Start a new session if its skill list has not refreshed.
 
 These copies keep the coursework boundaries but use OpenClaw tool names. `read` does not parse binary DOCX; PDF page limits, converter availability, tool policy, and actual rendering still need checking. No OpenClaw runtime was available here to test them end to end. This manual route changes no identity or memory files.
+
+### Existing OpenClaw installations
+
+OpenClaw has no update command for local-directory installs. Treat a reviewed source refresh as an approved replacement, not an in-place update. Before acting, compare the complete installed folder with the new source, preserve all local changes, back up the full skill directory outside the workspace's active skill paths, and obtain explicit approval for that skill's replacement. The CLI refuses an existing destination unless `--force` is supplied; do not use `--force` as a generic fix or to bypass an install-policy block.
+
+After approval, move the conflicting directory to its unique backup location, then install the reviewed local directory with the same `--agent ID` command shown above, without `--force`. Keep the backup until `list`, `info`, and `check` confirm the correct workspace, `SKILL.md` path, visibility, and complete supporting files. For an interrupted or failed replacement, preserve any partial install separately, restore the original complete directory from backup, and verify it. Stop after a failure; do not continue with other skills or profile edits. Repeat only for skills included in the approved plan. A ZIP/clone copy that has never been installed is a fresh install, not an update.
 
 ### Install via OpenClaw prompt
 
