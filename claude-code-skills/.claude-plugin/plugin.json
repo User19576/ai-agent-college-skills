@@ -1,0 +1,16 @@
+{
+  "name": "college-skills",
+  "version": "0.1.0",
+  "description": "Course-specific learner-led academic support, evidence audits, export checks and preservation.",
+  "author": {
+    "name": "User19576"
+  },
+  "homepage": "https://github.com/User19576/ai-agent-college-skills",
+  "repository": "https://github.com/User19576/ai-agent-college-skills",
+  "license": "MIT",
+  "keywords": [
+    "coursework",
+    "evidence",
+    "academic-integrity"
+  ]
+}
