@@ -1,33 +1,48 @@
 # CLAUDE.md
 
-File gives Claude Code (claude.ai/code) guidance for code in this repo.
+Guide for Claude Code (claude.ai/code) working in this repo.
 
 ## Commands
 
-No build, lint, or test commands. No manifests, lockfiles, CI, or test config; `AGENTS.md` confirms none defined. Don't invent them. Verify by reading files and checking Markdown and install commands against docs they reference.
+No build, lint, or CI config. No application manifests or lockfiles introduced. Only verified checks are Claude Code bundle checks (run from repo root; last passed 2026-12-16 on Claude Code `2.1.339`):
 
-- `tests/` and `archive/` gitignored. `tests/` holds Hermes session exports (JSON), not test suite. Don't commit or quote from them.
-- `/archive/` = snapshot location (see below). Never stage it.
+```sh
+python -m unittest discover -s validation -p 'test_claude_code_bundle.py' -v   # 23 structural tests
+python validation/check_claude_code_bundle.py --scope all                     # pinned bundle contract
+claude plugin validate --strict ./claude-code-skills                          # plugin manifest/schema
+claude plugin validate --strict .                                             # marketplace catalog
+```
 
-## Project rules (from AGENTS.md)
+Limits: Python checker = standard-library structural validation only. Not YAML parser, behaviour evaluator, renderer, or installer. Passing does not prove runtime loading, skill invocation, document/exporter behaviour, or successful installation.
 
-- **Archive before editing.** Before changing existing project file, copy current bytes to `archive/<timestamp>/<repo-relative-path>`. Never overwrite earlier snapshot. Compare source and snapshot hashes before editing. New files need no snapshot.
-- **Hermes first.** Develop and review skills in `skills/`. Adapt to `openclaw-skills/` only once Hermes work ready. Track deferred OpenClaw work in `TODO.md`. Don't develop both trees in parallel by default.
-- **Preserve settled behaviour when adapting.** OpenClaw copies use OpenClaw tool names, need own runtime checks. Ready Hermes skill ≠ OpenClaw support.
-- **Check the remote before claiming a push.** Remote: `https://github.com/User19576/hermes-agent-college-skills`.
-- **Update `AGENTS.md`** when real skill layout, docs, or verified commands change. Record observed conventions, not predictions.
+Gitignored: `/archive/` (snapshots, never stage), `/tests/`, `/audits/`, `/.superpowers/`, `/SUGGESTIONS.md`, `/.claude/settings.local.json`, Python `__pycache__/`, `*.pyc`, and `*.pyo`. Shared `.claude/settings.json`, skill sources, and plugin/marketplace manifests remain eligible for versioning. No `tests/` directory in current tree.
 
 ## Architecture
 
-Repo = docs-and-skills collection, not program. Each skill = Markdown `SKILL.md` with YAML frontmatter (`name`, `description`, `version`, `author`, `license`, `metadata.hermes`), optionally `references/` and `templates/`.
+Docs-and-skills collection, not program. Each skill = `SKILL.md` with YAML frontmatter (`name`, `description`, `version`, `author`, `license`, `metadata.hermes` in Hermes source), optional `references/` and `templates/`.
 
-- **Two parallel trees, one behaviour.** `skills/` = Hermes source. `openclaw-skills/` = OpenClaw adaptation, lags behind, uses OpenClaw tool names. Both share same four skills: `academic-assignment-support` (includes `references/standing-ai-use-rules.md` and `templates/AI-DISCLAIMER.md`), `completed-assignment-cleanup`, `assessment-evidence-audit`, `assignment-export-verification`.
-- **Install docs are part of the product.** `README.md` documents install routes. `installation/FOR_HERMES.md` and `installation/FOR_OPENCLAW.md` = approval-gated agent procedures, not local-clone workflows. `installation/OPENCLAW_TOOLS.md` maps tools to OpenClaw docs and source. `installation/PROFILE_SUGGESTIONS.md` holds optional Hermes SOUL/USER/MEMORY examples. Changing one usually needs matching changes in others.
-- **Design rules live in `DESIGN_PRINCIPLES.md`.** Main ones: start from current brief, keep learner's work theirs, separate claims from evidence, check actual deliverable, preserve record, disclose actual assistance.
+- **Three skill trees, one behaviour.** Same four workflows in:
+  - `skills/`: Hermes source. Develop and review here first.
+  - `openclaw-skills/`: OpenClaw adaptation, uses OpenClaw tool names. Installed per agent workspace.
+  - `claude-code-skills/skills/`: Claude Code plugin copies (`claude-code-skills/.claude-plugin/plugin.json`, plugin `college-skills` 0.1.0). Root `.claude-plugin/marketplace.json` points to `./claude-code-skills` (marketplace `user19576-college-skills`). Cleanup user-invoked only; no hooks, servers, permissions, or dependencies bundled.
+  - Four workflows: `academic-assignment-support`, `completed-assignment-cleanup`, `assessment-evidence-audit`, `assignment-export-verification`.
+- **Target trees may lag Hermes.** Adaptations = follow-up phases tracked in `TODO.md` (completed work in `COMPLETED_TODO.md`). Don't develop all harness versions in parallel by default. Keep settled behaviour, but use each harness's native tools; ready Hermes skill does not prove OpenClaw or Claude Code runtime support.
+- **Validation layered, kept separate.** `validation/` holds acceptance cases, results, runtime checklists per harness, plus Claude checker and tests. Status recorded per level:
+  - OpenClaw: **source/docs-validated, runtime-untested**. Runtime checklist optional future work.
+  - Claude Code: source and packaging checks pass; runtime gates (temporary loading, invocation, PDF/DOCX/exporter, persistent install/update/removal) not passed. Don't describe unexecuted checks as passes.
+- **Install docs part of product.** `README.md` documents routes for all three harnesses. `installation/FOR_HERMES.md` uses direct GitHub skill installs without a clone. `installation/FOR_OPENCLAW.md` obtains a reviewed checkout after approval and installs local skill directories. `installation/FOR_CLAUDE_CODE.md` uses the scoped plugin/marketplace route; temporary `--plugin-dir` loading is separate development/qualification, not persistent installation. Each agent-assisted route has its own approval gate. Tool maps: `installation/OPENCLAW_TOOLS.md`, `installation/CLAUDE_CODE_TOOLS.md`. `installation/PROFILE_SUGGESTIONS.md` = optional Hermes SOUL/USER/MEMORY examples. Change to one usually needs matching changes in the others.
+- **Design rules in `DESIGN_PRINCIPLES.md`.** Main ones: start from current brief, keep learner's work theirs, separate claims from evidence, check actual deliverable, preserve record, disclose actual assistance.
+
+## Project rules (from AGENTS.md)
+
+- **Archive before editing.** Before changing any existing project file, copy current bytes to `archive/<timestamp>/<repo-relative-path>`, compare source and snapshot hashes, never overwrite earlier snapshot. New files need no snapshot.
+- **Publishing needs explicit approval.** Remote: `https://github.com/User19576/ai-agent-college-skills`. Check remote branch before claiming anything pushed. Exact published catalog/plugin revision unverified, so don't run guide's remote install examples as if live. Commit, push, merge each need own approval.
+- **Keep main branch and in-progress work separate.** Working tree has uncommitted OpenClaw and Claude Code work; preserve it when editing or committing.
+- **Update `AGENTS.md`** when real skill layout, docs, or verified commands change. Record observed conventions, not predictions.
 
 ## Scope and publishing
 
 - Repo not assessed work. Assignment AI-use rules apply when skill used on actual coursework, not when developing it.
-- `standing-ai-use-rules.md` reference quotes one learner's brief and reported clarification. Don't present as general academic policy.
-- Don't publish personal identifiers, machine paths, live assignment status, or one-off course exceptions as general guidance (`DESIGN_PRINCIPLES.md`, `installation/PROFILE_SUGGESTIONS.md`).
-- Bundled third-party skills (`humanizer`, `caveman`, Nous Research skills) linked, not vendored. Keep that way.
+- `skills/academic-assignment-support/references/standing-ai-use-rules.md` quotes one learner's brief and reported clarification. Don't present as general academic policy.
+- Don't publish personal identifiers, machine paths, live assignment status, or one-off course exceptions as general guidance (see `DESIGN_PRINCIPLES.md` and `installation/PROFILE_SUGGESTIONS.md`).
+- Bundled third-party skills (`humanizer`, `caveman`, Nous Research skills) linked, not vendored. Keep them that way.
