@@ -13,7 +13,7 @@ Review workflows may also load when relevant. Loading a skill is not edit permis
 
 ## Installation and status
 
-Use the repository's [Claude Code installation guide](https://github.com/User19576/ai-agent-college-skills/blob/main/installation/FOR_CLAUDE_CODE.md). The guide and marketplace are branch work until published; a main-branch URL is not evidence that this version is available remotely. Review the exact published revision before installation.
+Use the repository README's [Claude Code installation instructions](https://github.com/User19576/ai-agent-college-skills/blob/main/README.md#claude-code-installation) for manual setup, updates and the copyable agent prompt. The separate [agent installation procedure](https://github.com/User19576/ai-agent-college-skills/blob/main/installation/FOR_CLAUDE_CODE.md) is for the agent carrying out an approved installation. A main-branch URL is not evidence that this package is available remotely; verify and review the exact published revision before installation.
 
 Initial version: `0.1.0`. Source/packaging validation is recorded in the repository's `validation/claude-code-adaptation-results.md`; runtime loading, installation and document/exporter qualification are separate gates, not established by this README. No persistent install or publication has been performed by building this bundle.
 

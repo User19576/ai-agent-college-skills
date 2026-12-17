@@ -91,13 +91,13 @@ Install academic-assignment-support, completed-assignment-cleanup, assessment-ev
 
 ## OpenClaw installation
 
-Use separate [`openclaw-skills/`](openclaw-skills/) copies, **not** Hermes `skills/` folders. They name OpenClaw tools; see [docs-and-source tool map](installation/OPENCLAW_TOOLS.md). OpenClaw [installs local skill directories](https://docs.openclaw.ai/cli/skills) into agent workspace by default, not all agents' shared skills.
+Use the four OpenClaw-native copies in [`openclaw-skills/`](openclaw-skills/), **not** the Hermes `skills/` folders. Install into one selected agent workspace using OpenClaw's [local-directory installer](https://docs.openclaw.ai/cli/skills).
 
-Academic-support, evidence-audit, export-verification copies now carry reusable Hermes improvements: bounded revision feedback, durable research-review notes, scoped cleanup/scan organisation, filesystem/share interpretation, version-aware export checks. Evidence skill includes its [filesystem/share reference](openclaw-skills/assessment-evidence-audit/references/filesystem-and-share-evidence.md); export skill includes [conditional document-inspection methods](openclaw-skills/assignment-export-verification/references/document-inspection.md). No generic document skill, parser, renderer, third-party service installed by these additions. [Decision cases](validation/openclaw-adaptation-cases.md) and [runtime qualification](validation/openclaw-runtime-checklist.md) are separate: reviewed instructions and model responses are not executed OpenClaw/document workflows.
-
-**Validation status: source/docs-validated, runtime-untested.** Install instructions and tool contracts checked against OpenClaw source revision `1b27dd68d0574b47098b6a1b670836795c8749e5` and its docs. No local or remote OpenClaw environment available. Runtime checks deferred, optional future work, not blocker for this adaptation; no successful install or document workflow claimed. See [verification record](validation/openclaw-adaptation-results.md) for scope and limits.
+**Status: source/docs-validated, runtime-untested.** No successful installation or document workflow is claimed. Runtime qualification is deferred, not a blocker for this source adaptation. See the [tool map](installation/OPENCLAW_TOOLS.md), [verification record](validation/openclaw-adaptation-results.md) and optional [runtime checklist](validation/openclaw-runtime-checklist.md) for evidence and limits.
 
 ### Manual installation
+
+#### Fresh installation
 
 1. Get repo from GitHub with **Code → Download ZIP** and extract, or run `git clone https://github.com/User19576/ai-agent-college-skills.git`. Open terminal in extracted repo root.
 2. Read four `SKILL.md` files under [`openclaw-skills/`](openclaw-skills/) and all supporting files before installing: academic skill's [rules reference](openclaw-skills/academic-assignment-support/references/standing-ai-use-rules.md) and [AI-use record template](openclaw-skills/academic-assignment-support/templates/AI-DISCLAIMER.md), [filesystem/share evidence reference](openclaw-skills/assessment-evidence-audit/references/filesystem-and-share-evidence.md), and [document-inspection reference](openclaw-skills/assignment-export-verification/references/document-inspection.md). Course reference describes one learner's brief and reported clarification, not your rules. Choose target OpenClaw agent; check same-named skills; back those up before replacing anything.
@@ -112,11 +112,17 @@ Academic-support, evidence-audit, export-verification copies now carry reusable 
 
 4. Run `openclaw skills list --agent ID` and `openclaw skills check --agent ID` with same confirmed ID. Distinguish inventory, prerequisite readiness, agent visibility. Read all four installed `SKILL.md` files, academic references/templates, evidence-audit `references/filesystem-and-share-evidence.md` and export-verification `references/document-inspection.md` from actual installed resource locations. Start new session if skill list not refreshed.
 
-These copies keep coursework boundaries but use OpenClaw tool names. `read` does not parse binary DOCX; native PDF analysis not full visual check, fallback can leave text-rich screenshot pages unrendered. Converter availability, tool policy, exact-output rendering still need checking on execution host. No OpenClaw runtime available here for end-to-end qualification. Manual route changes no identity or memory files, authorizes no extra dependency/service install.
+Only installs four skills. The manual route changes no identity or memory files and includes no document helpers, dependency installers or services. OpenClaw's `read` does not parse binary DOCX; native PDF analysis is not a full visual check. Check parser, renderer, tool policy and page coverage on the execution host before claiming an export was verified.
+
+### Updating OpenClaw skills
+
+Do not assume these local-directory installs track GitHub changes automatically. Obtain and review the new repository revision, including all supporting files. Compare it with the installed copies and preserve complete backups outside configured skill folders before making changes.
+
+Check your installed OpenClaw version's replacement behavior before rerunning the four local-directory install commands for the same confirmed agent ID. Resolve existing-directory conflicts and local edits first; do not use `--force` to bypass them. No unattended update or replacement workflow has been runtime-tested here. After an approved replacement, repeat fresh-install step 4 against the actual installed files; preserve any partial result before restoring affected backups on failure.
 
 ### Install via OpenClaw prompt
 
-For approval-gated agent install, use [OpenClaw guide](installation/FOR_OPENCLAW.md). Asks which optional `SOUL.md`, `USER.md`, `MEMORY.md` additions you want before showing one combined, file-by-file plan. You can choose skills only. OpenClaw uses workspace-root files; on supported multi-user Gateway, personal `USER.md` has separate authenticated destination. Guide does not change Hermes profile files:
+Paste this into OpenClaw. The agent follows the [OpenClaw installation procedure](installation/FOR_OPENCLAW.md), asks which optional `SOUL.md`, `USER.md` and `MEMORY.md` additions you want, then shows one combined plan. You can choose skills only. OpenClaw uses workspace-root files; supported multi-user Gateways have a separate authenticated destination for personal `USER.md`. No clone, installation or profile write happens before typed approval.
 
 ```text
 Install the four OpenClaw-native college skills from openclaw-skills/ in https://github.com/User19576/ai-agent-college-skills for my selected OpenClaw agent. Read installation/FOR_OPENCLAW.md and installation/OPENCLAW_TOOLS.md there first. Identify my agent, workspace, and whether its USER.md is shared or personal. Ask which optional SOUL.md, USER.md, and MEMORY.md additions I want; offer skills-only. Ask exact identifiers only if I choose to save them, and never write placeholders or someone else's details. Show one combined plan with exact target diffs or no change; wait for APPROVE OPENCLAW COLLEGE SKILLS INSTALL before cloning, installing, or changing any profile file. Then verify all approved changes without treating the approval as consent for anything else.
@@ -124,17 +130,103 @@ Install the four OpenClaw-native college skills from openclaw-skills/ in https:/
 
 ## Claude Code installation
 
-Third tree is skills-only plugin at [`claude-code-skills/`](claude-code-skills/README.md), containing complete Claude-native copies of all four workflows and support files under `skills/`. Root [marketplace catalog](.claude-plugin/marketplace.json) identifies our own marketplace, `user19576-college-skills`, and plugin `college-skills` (`0.1.0`). Hosting own marketplace needs no Anthropic submission; official directory inclusion separate.
+Use the skills-only plugin at [`claude-code-skills/`](claude-code-skills/README.md), not either standalone skill tree. The [marketplace catalog](.claude-plugin/marketplace.json) provides plugin `college-skills` (`0.1.0`) through `user19576-college-skills`. This repository-hosted marketplace needs no Anthropic submission; official directory inclusion is separate, and managed policy may still prohibit third-party marketplaces.
 
-Use [Claude Code installation guide](installation/FOR_CLAUDE_CODE.md) for manual and approval-gated agent routes. Recommends explicit `local` scope for both marketplace declaration and plugin enablement; user/project scopes opt-in. No automatic CLAUDE.md, identity, rules, auto-memory, permissions, hooks, servers, dependencies, or third-party skills installed. Temporary `--plugin-dir` development is distinct from persistent install.
+**Status: source/packaging checks passed; runtime and remote publication unverified.** Source review and strict validation do not prove installation, loading or document/exporter behavior. See [capability evidence](installation/CLAUDE_CODE_TOOLS.md), [validation results](validation/claude-code-adaptation-results.md#documentation-corrections-2026-12-17) and the [runtime checklist](validation/claude-code-runtime-checklist.md). OpenClaw's accepted source-only status does not establish Claude Code's release boundary.
 
-**Publication gate:** catalog/guide are local branch artifacts until exact remote revision verified. Active repo URLs use user-approved `User19576/ai-agent-college-skills`, matching origin. Alignment does not prove branch's catalog/plugin published or remote install works. Do not run guide's future remote example until exact published source/revision confirmed.
+### Manual installation
 
-Four commands: `/college-skills:academic-assignment-support`, `/college-skills:assessment-evidence-audit`, `/college-skills:assignment-export-verification`, `/college-skills:completed-assignment-cleanup`. Cleanup explicitly user-invoked; review skill loading never grants edit consent.
+#### Fresh installation
 
-**Verified so far:** all 23 structural checker tests, full-bundle check, strict plugin/marketplace validation passed again 2026-12-16 with Claude Code `2.1.339`. Both checker review gaps fixed; three auto-invoked descriptions now include concrete triggers without changing procedures. User also supplied source review attributed to Claude Code using Sonnet 5.5 that found no source blockers; did not rerun validators or establish runtime behavior. See [capability evidence](installation/CLAUDE_CODE_TOOLS.md) and [current-status addendum](validation/claude-code-adaptation-results.md#current-status-addendum-2026-12-16), which supersedes historical pending-review/slug statements without erasing them.
+1. **Verify publication before installing.** Confirm the exact published revision of `User19576/ai-agent-college-skills` contains the marketplace catalog and plugin. Matching URLs alone are not proof. Read the root [license](LICENSE), catalog, plugin [manifest](claude-code-skills/.claude-plugin/plugin.json), [README](claude-code-skills/README.md), [license](claude-code-skills/LICENSE), all four `SKILL.md` files under [`claude-code-skills/skills/`](claude-code-skills/skills/) and their four supporting reference/template files. The course rules and learner-reported exceptions are not automatically your policy.
+2. Open a terminal in the coursework repository where you want the plugin enabled. Choose both marketplace-declaration and plugin-enablement scopes explicitly:
 
-**Still to qualify:** fresh-context decisions, temporary loading/invocations/resources, real PDF/DOCX/exporter and preservation behavior, persistent install/update/removal. Concrete trigger wording does not prove better automatic selection. Proposed next step: separately approved disposable-workspace smoke test, then remaining [runtime checks](validation/claude-code-runtime-checklist.md). Exact remote publication also unverified. Claude Code's full-support release boundary not accepted as source-only; OpenClaw's accepted status does not carry over. The user's root `CLAUDE.md` update is complete and reviewed; future edits remain separately scoped. See [documentation corrections](validation/claude-code-adaptation-results.md#documentation-corrections-2026-12-17); this does not complete runtime qualification.
+   | Scope | Intended effect |
+   | --- | --- |
+   | `local` — recommended | Only you in this repository; enablement in `.claude/settings.local.json`. |
+   | `project` — opt-in | Shared repository enablement in `.claude/settings.json`; colleagues still need their own permitted setup. |
+   | `user` — opt-in | User-wide enablement, not an isolated coursework-only profile. |
+
+   Caches and install registries may still live in Claude Code's user configuration area. Local scope does not confine all side effects to the repository. Inspect the installed CLI version and existing registrations/plugins:
+
+   ```sh
+   claude --version
+   claude plugin marketplace list --json
+   claude plugin list --json
+   ```
+
+3. Check source, scope, same-named standalone skills, local edits and managed restrictions. Preserve complete customized directories and affected non-secret configuration in unique backups outside discovery/cache paths; record SHA-256 values. Discover actual settings, registry and cache paths rather than guessing. Do not edit registry JSON manually, expose credentials, bypass policy or silently delete/migrate a conflicting copy.
+4. Only after the publication/source review and conflict checks, register the marketplace and install the plugin. These examples use `local` for **both** scopes; change them only if you deliberately chose another scope:
+
+   ```sh
+   # Use only after verifying and reviewing the exact published source/revision.
+   claude plugin marketplace add User19576/ai-agent-college-skills --scope local
+   claude plugin install college-skills@user19576-college-skills --scope local
+   ```
+
+   Skip the first command if the correct source is already registered in the intended scope. Stop if source or scope differs. Registration changes settings even if installation later fails. Do not use blanket acceptance flags or a one-step `--marketplace` install to skip review; the latter can register a source in user settings.
+5. Rerun both JSON list commands. Read affected settings and the actual installed directory, checking source, scope, version, manifest, all four skills and all four support files against the reviewed source hashes. Checkout files are not installed-file proof. Follow your version's restart/reload requirements and check the loaded commands in the intended repository:
+
+   - `/college-skills:academic-assignment-support`
+   - `/college-skills:assessment-evidence-audit`
+   - `/college-skills:assignment-export-verification`
+   - `/college-skills:completed-assignment-cleanup` — explicitly user-invoked only.
+
+Only installs the plugin. No automatic `CLAUDE.md`, identity, rules, auto-memory, permission, hook, server, dependency or third-party-skill changes are included. Command visibility is not proof of working document/exporter workflows, and loading a review skill is not edit consent. Do not test cleanup on real coursework.
+
+#### Temporary local development
+
+From a reviewed checkout, the two structural validators are:
+
+```sh
+claude plugin validate --strict ./claude-code-skills
+claude plugin validate --strict .
+```
+
+To start a temporary model-backed session without persistent marketplace installation:
+
+```sh
+claude --plugin-dir ./claude-code-skills
+```
+
+The validators were exercised during source implementation; temporary loading remains unqualified. Starting a model session can incur costs and needs separate approval when delegated to an agent. Loading does not test document/exporter behavior. Do not copy standalone skills into place or store durable notes in plugin cache.
+
+### Updating Claude Code skills
+
+Review the new catalog, exact plugin revision/version, changed instructions/support files and warnings first. Preserve local modifications outside cache; plugin cache is not durable customization storage. For an already reviewed source and scope, the command shapes checked in CLI help are:
+
+```sh
+claude plugin marketplace update user19576-college-skills
+claude plugin update college-skills@user19576-college-skills --scope local
+```
+
+These update commands have not been runtime-tested here. Marketplace update has no scope flag in the inspected help and may affect shared registrations/cache consumers. Inspect those consumers first; never omit the marketplace name, which can update all catalogs. Use the plugin's actual approved scope, then repeat fresh-install step 5 and verify the loaded version after the required restart/reload. Inspect auto-update settings rather than assuming defaults; do not enable auto-update silently.
+
+#### Removal and failed installations
+
+Distinguish a registered marketplace from an installed/enabled plugin. If installation fails, preserve diagnostics and check what changed before undoing anything. Do not restore whole settings from a stale backup or delete unrelated registries/cache trees.
+
+For a deliberately chosen removal in the same scope:
+
+```sh
+claude plugin uninstall college-skills@user19576-college-skills --scope local --keep-data
+```
+
+Remove the marketplace **only** if this installation created it, no other plugins/scopes use it, and you explicitly want it removed:
+
+```sh
+claude plugin marketplace remove user19576-college-skills --scope local
+```
+
+These removal commands were inspected in CLI help, not executed here. Omitting removal scope can remove declarations everywhere. Read back plugin, marketplace and settings state after each change; preserve pre-existing registrations and unrelated consumers. Agent-assisted rollback needs separate authorization.
+
+### Install via Claude Code prompt
+
+Paste this into Claude Code from the intended coursework repository. The agent follows the [Claude Code installation procedure](installation/FOR_CLAUDE_CODE.md), reviews the exact source and current state, then previews both scopes, affected paths, backups and commands. No registration, installation or settings write happens before typed approval. Unlike the Hermes/OpenClaw profile flows, this route makes no identity or memory additions.
+
+```text
+Install the college-skills Claude Code plugin from https://github.com/User19576/ai-agent-college-skills for this coursework repository. Read installation/FOR_CLAUDE_CODE.md and installation/CLAUDE_CODE_TOOLS.md there first. Verify the exact published revision contains the marketplace catalog and complete claude-code-skills/ bundle; stop if publication or full-source review cannot be verified. Use local scope for both marketplace declaration and plugin enablement unless I explicitly choose otherwise. Inspect existing registrations, plugins, standalone skill conflicts, local edits and managed restrictions without changes. Preview the exact source/revision, version, scopes, affected settings/cache/registry paths, backups with hash checks, conflict resolution, commands and remaining qualification gaps. Wait for APPROVE CLAUDE CODE COLLEGE SKILLS INSTALL as my entire message before registration, installation or any settings write. Then complete and read back only the approved changes, verifying actual installed files rather than the checkout. Do not change CLAUDE.md, identity, rules, auto-memory, permissions or auto-update settings; install no extra skills, dependencies, hooks or servers. Do not start a model-backed test session, exercise coursework workflows, update or roll back without separate approval. Report registration, installed/enabled state, loaded commands and untested runtime/document checks separately.
+```
 
 ## Related skills — for Hermes
 
