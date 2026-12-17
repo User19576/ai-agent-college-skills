@@ -1,0 +1,16 @@
+{
+  "name": "user19576-college-skills",
+  "owner": {
+    "name": "User19576"
+  },
+  "metadata": {
+    "description": "Course-specific college support skills for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "college-skills",
+      "source": "./claude-code-skills",
+      "description": "Course-specific learner-led academic support, evidence audits, export checks and preservation."
+    }
+  ]
+}

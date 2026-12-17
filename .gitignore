@@ -1,4 +1,11 @@
 /archive/
 /tests/
 /audits/
+/.superpowers/
 /SUGGESTIONS.md
+/.claude/settings.local.json
+
+# Generated Python bytecode
+__pycache__/
+*.pyc
+*.pyo
